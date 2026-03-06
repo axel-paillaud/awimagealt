@@ -2,7 +2,7 @@
 /**
  * Module awimagealt
  * Generates SEO-friendly alt texts for product images.
- * Format: {REFERENCE} {PRODUCT_NAME} {BRAND} RSRC
+ * Format: {REFERENCE} {PRODUCT_NAME} {BRAND} {SHOP_NAME}
  *
  * @author    Axelweb
  * @version   1.0.0
@@ -91,7 +91,7 @@ class AwImageAlt extends Module
                 trim((string) $product->reference),
                 trim((string) $productName),
                 trim($brandName),
-                'RSRC',
+                trim((string) Configuration::get('PS_SHOP_NAME')),
             ], static fn(string $v): bool => $v !== '');
             $alt = implode(' ', $parts);
 
